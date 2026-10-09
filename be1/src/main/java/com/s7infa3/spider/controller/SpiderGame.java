@@ -114,18 +114,100 @@ public class SpiderGame {
         switchTurn();
     }
 
-    public void handleMovement(Cell clickedCell) {}
+    public void handleMovement(Cell clickedCell) {
+    // Premier clic: aucune pièce sélectionnée
 
-    private boolean isAdjacent(Cell from, Cell to) {}
+    if (selectedCell == null) {
+        if (!clickedCell.isEmpty()
+                && clickedCell.getPiece().getOwner() == getCurrentPlayer()) {
+
+            selectedCell = clickedCell;
+            panel.setSelectedCell(clickedCell.getRow(), clickedCell.getCol());
+        }
+        return;
+    }
+
+    // Une pièce est déjà sélectionnée :
+    
+    if (!clickedCell.isEmpty()
+            && clickedCell.getPiece().getOwner() == getCurrentPlayer()) {
+
+        selectedCell = clickedCell;
+        panel.setSelectedCell(clickedCell.getRow(), clickedCell.getCol());
+        return;
+    }
+
+    // Déplacement vers une case vide et adjacente
+    if (clickedCell.isEmpty() && isAdjacent(selectedCell, clickedCell)) {
+
+        Piece piece = selectedCell.getPiece();
+
+        // Retirer la pièce de l'ancienne case
+        selectedCell.remove();
+
+        // Placer la pièce sur la nouvelle case
+        clickedCell.place(piece);
+
+        selectedCell = null;
+        panel.clearSelection();
+
+        // Vérifier si le joueur vient de gagner
+        if (board.checkWin(getCurrentPlayer())) {
+            panel.repaint();
+            handleWin(getCurrentPlayer());
+            return;
+        }
+
+        // Passer au joueur suivant
+        switchTurn();
+    }
+}
+
+
+    private boolean isAdjacent(Cell from, Cell to) {
+        return (from.getRow() == to.getRow() && Math.abs(from.getCol() - to.getCol()) == 1) || (from.getCol() == to.getCol() && Math.abs(from.getRow() - to.getRow()) == 1); }
 
     public void cancelSelection() {
         selectedCell = null;
         panel.repaint();
     }
 
-    private void handleWin(Player winner) {}
+    private void handleWin(Player winner) {
+        
+    int choice = JOptionPane.showConfirmDialog(
+            frame,
+            winner.getName() + " a gagné ! Voulez-vous rejouer ?",
+            "Victoire",
+            JOptionPane.YES_NO_OPTION
+    );
 
-    public void resetGame() {}
+    if (choice == JOptionPane.YES_OPTION) {
+        resetGame();
+    } else {
+        System.exit(0);
+    }
+}
+
+    public void resetGame() {
+        board = new Board();
+        currentPlayerIndex = 0;
+        MovementPhase = false;
+        placedPiecesCount = 0;
+        selectedCell = null;
+
+        panel = new GamePanel(this, board);
+
+        frame.getContentPane().removeAll();
+
+        frame.add(statusLabel, BorderLayout.NORTH);
+        frame.add(panel, BorderLayout.CENTER);
+
+        updateStatusLabel();
+
+        frame.pack();
+        frame.revalidate();
+        frame.repaint();
+    }
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(SpiderGame::new);
