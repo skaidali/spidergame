@@ -83,7 +83,7 @@ public class GridPanel extends JPanel {
         }
 
         // 4. Cell coordinate labels
-        g2.setColor(Color.LIGHT_GRAY);
+        /*g2.setColor(Color.LIGHT_GRAY);
         g2.setFont(new Font("Monospaced", Font.PLAIN, 11));
         FontMetrics fm = g2.getFontMetrics();
         for (int r = 0; r < N; r++) {
@@ -94,7 +94,7 @@ public class GridPanel extends JPanel {
                 int cy = r*CELL + CELL/2 + (fm.getAscent() - fm.getDescent())/2;
                 g2.drawString(label, cx, cy);
             }
-        }
+        }*/
     }
 
     public int getSelectedRow() { return selectedRow; }

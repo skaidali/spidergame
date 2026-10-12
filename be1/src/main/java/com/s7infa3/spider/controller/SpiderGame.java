@@ -156,6 +156,8 @@ public class SpiderGame {
             panel.repaint();
             handleWin(getCurrentPlayer());
             return;
+        } else {
+            cancelSelection();
         }
 
         // Passer au joueur suivant
@@ -169,8 +171,10 @@ public class SpiderGame {
 
     public void cancelSelection() {
         selectedCell = null;
-        panel.repaint();
+        if (panel != null) {
+            panel.clearSelection();
     }
+}
 
     public void handleWin(Player winner) {
         
@@ -189,16 +193,12 @@ public class SpiderGame {
 }
 
     public void resetGame() {
-        board = new Board();
-        currentPlayerIndex = 0;
-        MovementPhase = false;
-        placedPiecesCount = 0;
-        selectedCell = null;
+        initGameData();
+        cancelSelection();
 
         panel = new GamePanel(this, board);
 
         frame.getContentPane().removeAll();
-
         frame.add(statusLabel, BorderLayout.NORTH);
         frame.add(panel, BorderLayout.CENTER);
 
