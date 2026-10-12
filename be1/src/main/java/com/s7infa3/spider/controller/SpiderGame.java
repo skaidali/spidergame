@@ -45,7 +45,7 @@ public class SpiderGame {
         frame.setVisible(true);
     }
 
-    private void initGameData() {
+    public void initGameData() {
         board = new Board();
         players = new Player[] {
             new Player("Joueur 1 (Bleu)", PlayerColor.BLUE),
@@ -61,7 +61,7 @@ public class SpiderGame {
         return players[currentPlayerIndex];
     }
 
-    private void updateStatusLabel() {
+    public void updateStatusLabel() {
         String phaseText;
         if (MovementPhase) {
             phaseText = "Phase de Déplacement";
@@ -71,7 +71,7 @@ public class SpiderGame {
         statusLabel.setText(getCurrentPlayer().getName() + " — " + phaseText);
     }
 
-    private void switchTurn() {
+    public void switchTurn() {
         currentPlayerIndex = 1 - currentPlayerIndex;
         updateStatusLabel();
     }
@@ -164,7 +164,7 @@ public class SpiderGame {
 }
 
 
-    private boolean isAdjacent(Cell from, Cell to) {
+    public boolean isAdjacent(Cell from, Cell to) {
         return (from.getRow() == to.getRow() && Math.abs(from.getCol() - to.getCol()) == 1) || (from.getCol() == to.getCol() && Math.abs(from.getRow() - to.getRow()) == 1); }
 
     public void cancelSelection() {
@@ -172,7 +172,7 @@ public class SpiderGame {
         panel.repaint();
     }
 
-    private void handleWin(Player winner) {
+    public void handleWin(Player winner) {
         
     int choice = JOptionPane.showConfirmDialog(
             frame,
