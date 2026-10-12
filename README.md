@@ -22,9 +22,9 @@ La partie se déroule en deux étapes :
 
 ## Architecture du projet
 
-L'application respecte le modèle MVC demandé :
+L'application respecte le modèle demandé :
 
-* **Modèle pur (`com.s7infa3.spider.model`) :** `Board`, `Cell`, `Piece`, `Player` et l'énumération `PlayerColor`. Ce paquetage est complètement indépendant de l'interface graphique (aucun import `java.awt` ou `javax.swing`).
+* **Modèle (`com.s7infa3.spider.model`) :** `Board`, `Cell`, `Piece`, `Player` et l'énumération `PlayerColor`. Ce paquetage est complètement indépendant de l'interface graphique (aucun import `java.awt` ou `javax.swing`).
 * **Vue (`com.s7infa3.spider.view`) :** `GamePanel`, qui hérite du `GridPanel` vu au TD5. Il se charge du tracé de la grille, de l'affichage des pions et de la surbrillance de sélection.
 * **Contrôleur (`com.s7infa3.spider.controller`) :** `SpiderGame`, qui instancie la fenêtre `JFrame`, gère l'état de la partie (alternance des tours, validation des règles, victoire) et relaie les clics de la souris.
 
