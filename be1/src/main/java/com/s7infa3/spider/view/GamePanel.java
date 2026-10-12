@@ -1,6 +1,5 @@
 package com.s7infa3.spider.view;
 
-import com.s7infa3.spider.view.GridPanel;
 import com.s7infa3.spider.controller.SpiderGame;
 import com.s7infa3.spider.model.Board;
 import com.s7infa3.spider.model.Cell;

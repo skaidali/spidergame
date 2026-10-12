@@ -89,7 +89,7 @@ public class SpiderGame {
 
     public void handlePlacement(Cell clickedCell) {
         if (!clickedCell.isEmpty()) {
-            return; // La cellule est déjà occupée
+            return; // La cellule est deja occupée
         }
 
         Player current = getCurrentPlayer();
@@ -99,14 +99,14 @@ public class SpiderGame {
         clickedCell.place(pieceToPlace);
         placedPiecesCount++;
 
-        // Vérification d'une victoire immédiate dès la phase de placement
+        // On vérifie si le joueur vient de gagner immédiatement après avoir placé la pièce
         if (board.checkWin(current)) {
             panel.repaint();
             handleWin(current);
             return;
         }
 
-        // Bascule vers la Phase 2 après 6 poses
+        // Bascule vers la phase 2 après 6 poses
         if (placedPiecesCount == 6) {
             MovementPhase = true;
         }
@@ -115,7 +115,7 @@ public class SpiderGame {
     }
 
     public void handleMovement(Cell clickedCell) {
-    // Premier clic: aucune pièce sélectionnée
+    // Aucune pièce sélectionnée
 
     if (selectedCell == null) {
         if (!clickedCell.isEmpty()
