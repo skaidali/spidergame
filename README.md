@@ -37,3 +37,10 @@ Le projet utilise Maven.
 Pour compiler le code source :
 ```bash
 mvn compile
+```
+
+## Version web
+
+La version web du jeu est publiée avec GitHub Pages : https://skaidali.github.io/spidergame/
+
+Le site statique se trouve dans `site/`. Chaque mise à jour de la branche `main` déclenche automatiquement sa publication via GitHub Actions.

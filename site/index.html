@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="Jouez à Spider Game, un jeu de stratégie à deux joueurs sur une grille 3 × 3.">
+    <title>Spider Game — Duel de stratégie</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./game.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="Spider Game, accueil">
+          <span class="wordmark-mark" aria-hidden="true">S</span>
+          <span>SPIDER<span class="wordmark-light">GAME</span></span>
+        </a>
+        <span class="edition">JEU DE STRATÉGIE · 2 JOUEURS</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> À VOUS DE JOUER</p>
+          <h1 id="page-title">Un jeu simple.<br><span>Un coup d’avance.</span></h1>
+          <p class="intro-description">Alignez vos trois pions avant votre adversaire. Une partie, deux phases, neuf cases.</p>
+        </div>
+        <div class="round-stamp" aria-hidden="true">
+          <span>3 × 3</span>
+          <small>LA GRILLE</small>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="Partie de Spider Game">
+        <div class="game-card">
+          <div class="game-card-top">
+            <div class="turn-indicator">
+              <span id="turn-dot" class="turn-dot blue" aria-hidden="true"></span>
+              <div>
+                <p class="turn-caption">AU TOUR DE</p>
+                <h2 id="turn-name">Joueur 1</h2>
+              </div>
+            </div>
+            <span id="phase-badge" class="phase-badge">PLACEMENT</span>
+          </div>
+
+          <p id="game-message" class="game-message" role="status" aria-live="polite">
+            Choisissez une case libre pour poser votre pion.
+          </p>
+
+          <div id="board" class="board" role="group" aria-label="Grille de jeu 3 par 3"></div>
+
+          <div class="player-status">
+            <div class="player-row">
+              <span class="player-dot blue" aria-hidden="true"></span>
+              <span>Joueur 1 <small>BLEU</small></span>
+              <span id="blue-count" class="piece-count" aria-label="Pions restants">3 pions</span>
+            </div>
+            <div class="player-row">
+              <span class="player-dot red" aria-hidden="true"></span>
+              <span>Joueur 2 <small>ROUGE</small></span>
+              <span id="red-count" class="piece-count" aria-label="Pions restants">3 pions</span>
+            </div>
+          </div>
+
+          <button id="restart-button" class="restart-button" type="button">
+            <span aria-hidden="true">↻</span> Nouvelle partie
+          </button>
+        </div>
+
+        <aside class="rules-card" aria-labelledby="rules-title">
+          <p class="eyebrow"><span class="eyebrow-line"></span> LES RÈGLES</p>
+          <h2 id="rules-title">Comment jouer</h2>
+          <ol class="rules-list">
+            <li>
+              <span class="rule-number">01</span>
+              <div><h3>Placez vos pions</h3><p>À tour de rôle, posez vos trois pions sur les cases libres.</p></div>
+            </li>
+            <li>
+              <span class="rule-number">02</span>
+              <div><h3>Déplacez-vous</h3><p>Sélectionnez un pion et avancez d’une case, horizontalement ou verticalement.</p></div>
+            </li>
+            <li>
+              <span class="rule-number">03</span>
+              <div><h3>Alignez trois pions</h3><p>Une ligne, une colonne ou une diagonale : la victoire est à vous.</p></div>
+            </li>
+          </ol>
+          <div class="tip">
+            <span class="tip-icon" aria-hidden="true">✳</span>
+            <p><strong>Le saviez-vous ?</strong><br>Un alignement gagnant compte dès la phase de placement.</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>SPIDER GAME <span class="footer-separator">/</span> CENTRALE LYON</span>
+        <span>UN DUEL DE STRATÉGIE À DEUX</span>
+      </footer>
+    </main>
+  </body>
+</html>

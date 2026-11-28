@@ -1,0 +1,218 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f2eb;
+  --card: #fffefa;
+  --ink: #1c2925;
+  --muted: #78817b;
+  --line: #e8e5dc;
+  --blue: #4667d5;
+  --red: #df634e;
+  --green: #2f604d;
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 87% 14%, rgba(226, 218, 196, .36), transparent 25rem),
+    var(--paper);
+  color: var(--ink);
+}
+
+button { font: inherit; }
+
+.page-shell { width: min(1056px, calc(100% - 48px)); margin: 0 auto; }
+
+.masthead {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(28, 41, 37, .1);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .075em;
+  text-decoration: none;
+}
+
+.wordmark-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  font-size: 17px;
+}
+
+.wordmark-light { color: #78817b; font-weight: 500; }
+.edition, .eyebrow, .turn-caption, .phase-badge, .footer { letter-spacing: .12em; }
+.edition { color: var(--muted); font-size: 10px; font-weight: 700; }
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 48px 0 42px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 17px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.eyebrow-line { width: 20px; height: 1px; background: var(--green); }
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1 {
+  margin-bottom: 13px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(36px, 5vw, 53px);
+  line-height: 1.03;
+  letter-spacing: -.055em;
+}
+
+h1 span { color: var(--green); }
+.intro-description { max-width: 480px; margin-bottom: 0; color: #68726c; font-size: 14px; line-height: 1.7; }
+
+.round-stamp {
+  display: flex;
+  width: 82px;
+  height: 82px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 21px;
+  border: 1px solid #d9d5c9;
+  border-radius: 50%;
+  color: var(--green);
+  transform: rotate(9deg);
+}
+
+.round-stamp span { font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 700; }
+.round-stamp small { margin-top: 1px; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+
+.game-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr); gap: 22px; align-items: stretch; }
+.game-card, .rules-card { border: 1px solid rgba(28, 41, 37, .08); border-radius: 13px; background: var(--card); box-shadow: 0 12px 35px rgba(34, 43, 35, .045); }
+.game-card { padding: 24px 28px 20px; }
+.game-card-top { display: flex; align-items: center; justify-content: space-between; }
+.turn-indicator { display: flex; align-items: center; gap: 11px; }
+.turn-dot, .player-dot { display: inline-block; flex: 0 0 auto; border-radius: 50%; }
+.turn-dot { width: 12px; height: 12px; box-shadow: 0 0 0 4px rgba(70, 103, 213, .1); }
+.blue { background: var(--blue); }
+.red { background: var(--red); }
+.turn-caption { margin: 0 0 2px; color: var(--muted); font-size: 9px; font-weight: 700; }
+.turn-indicator h2 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 17px; }
+.phase-badge { padding: 7px 10px; border-radius: 5px; background: #edf2eb; color: var(--green); font-size: 9px; font-weight: 700; }
+.game-message { min-height: 39px; margin: 19px 0 12px; color: #67716b; font-size: 12px; line-height: 1.6; }
+
+.board {
+  display: grid;
+  width: min(100%, 396px);
+  aspect-ratio: 1;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 auto 20px;
+  padding: 8px;
+  border-radius: 11px;
+  background: #eae8df;
+}
+
+.cell {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(28, 41, 37, .045);
+  border-radius: 7px;
+  background: #fbfaf6;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+.cell:hover:empty { background: #f1f0e9; }
+.cell:focus-visible, .restart-button:focus-visible { outline: 3px solid #8a9ee9; outline-offset: 2px; }
+.cell.selected { background: #edf0fa; box-shadow: inset 0 0 0 2px rgba(70, 103, 213, .5); }
+.cell.legal-target { background: #f0f3eb; }
+.cell:disabled { cursor: default; }
+.piece { width: 48%; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 2px 3px rgba(255,255,255,.3), 0 3px 8px rgba(30,35,30,.15); }
+.piece.blue { background: radial-gradient(circle at 34% 29%, #8197ef, var(--blue) 65%); }
+.piece.red { background: radial-gradient(circle at 34% 29%, #f2937f, var(--red) 65%); }
+.cell.selected .piece { transform: scale(.88); }
+
+.player-status { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 13px 0; border-top: 1px solid var(--line); }
+.player-row { display: flex; align-items: center; gap: 7px; color: #404c46; font-size: 10px; font-weight: 600; }
+.player-dot { width: 8px; height: 8px; }
+.player-row small { margin-left: 3px; color: #929991; font-size: 8px; letter-spacing: .08em; }
+.piece-count { margin-left: auto; color: #818a83; font-size: 9px; font-weight: 500; white-space: nowrap; }
+.restart-button { display: block; margin: 5px auto 0; padding: 7px 12px; border: 0; border-radius: 5px; background: transparent; color: #68736c; cursor: pointer; font-size: 11px; font-weight: 600; transition: background .15s ease, color .15s ease; }
+.restart-button:hover { background: #f1f0e9; color: var(--ink); }
+.restart-button span { margin-right: 5px; font-size: 15px; vertical-align: -1px; }
+
+.rules-card { display: flex; flex-direction: column; padding: 30px 29px 23px; }
+.rules-card .eyebrow { margin-bottom: 12px; }
+.rules-card > h2 { margin: 0 0 24px; font-family: "Space Grotesk", sans-serif; font-size: 24px; letter-spacing: -.04em; }
+.rules-list { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.rules-list li { display: grid; grid-template-columns: 31px 1fr; gap: 10px; }
+.rule-number { padding-top: 2px; color: #8da296; font-family: "Space Grotesk", sans-serif; font-size: 11px; font-weight: 600; }
+.rules-list h3 { margin: 0 0 5px; font-size: 12px; font-weight: 700; }
+.rules-list p { max-width: 245px; margin: 0; color: #78817b; font-size: 11px; line-height: 1.6; }
+.tip { display: flex; align-items: flex-start; gap: 11px; margin-top: auto; padding: 13px; border-radius: 7px; background: #f2f4ee; }
+.tip-icon { color: var(--green); font-size: 15px; }
+.tip p { margin: 0; color: #69756e; font-size: 10px; line-height: 1.65; }
+.tip strong { color: var(--green); font-size: 10px; }
+
+.footer { display: flex; justify-content: space-between; padding: 24px 0 30px; color: #8a928b; font-size: 8px; font-weight: 700; }
+.footer-separator { padding: 0 5px; color: #b7b9ae; }
+
+@media (max-width: 720px) {
+  .page-shell { width: min(540px, calc(100% - 32px)); }
+  .masthead { height: 68px; }
+  .edition { font-size: 8px; }
+  .intro { padding: 37px 0 29px; }
+  .round-stamp { width: 66px; height: 66px; margin-right: 0; }
+  .round-stamp span { font-size: 18px; }
+  .game-layout { grid-template-columns: 1fr; gap: 15px; }
+  .game-card { padding: 19px 17px 15px; }
+  .rules-card { padding: 23px 21px; }
+  .rules-list { gap: 16px; }
+  .tip { margin-top: 23px; }
+  .footer { gap: 14px; font-size: 7px; }
+}
+
+@media (max-width: 390px) {
+  .page-shell { width: calc(100% - 24px); }
+  .edition { max-width: 120px; text-align: right; line-height: 1.5; }
+  .intro-description { font-size: 12px; }
+  .round-stamp { display: none; }
+  .game-card { padding-right: 12px; padding-left: 12px; }
+  .board { gap: 6px; padding: 6px; }
+  .player-status { gap: 7px; }
+  .player-row { gap: 5px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
