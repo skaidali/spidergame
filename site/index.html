@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f2eb">
     <meta name="description" content="Jouez à Spider Game, un jeu de stratégie à deux joueurs sur une grille 3 × 3.">
-    <title>Spider Game — Duel de stratégie</title>
+    <title>Spider Game — Jeu de stratégie</title>
+        <link rel="icon" type="image/svg+xml" href="./spider.svg">
     <link rel="stylesheet" href="./styles.css">
     <script src="./game.js" defer></script>
   </head>
@@ -26,8 +27,8 @@
           <p class="intro-description">Alignez vos trois pions avant votre adversaire. Une partie, deux phases, neuf cases.</p>
         </div>
         <div class="round-stamp" aria-hidden="true">
-          <span>3 × 3</span>
-          <small>LA GRILLE</small>
+          <span>GRILLE</span>
+          <small>3 × 3</small>
         </div>
       </section>
 
@@ -87,14 +88,26 @@
           </ol>
           <div class="tip">
             <span class="tip-icon" aria-hidden="true">✳</span>
-            <p><strong>Le saviez-vous ?</strong><br>Un alignement gagnant compte dès la phase de placement.</p>
+            <p><Un alignement gagnant compte dès la phase de placement.</p>
           </div>
         </aside>
       </section>
 
+      <dialog id="winner-dialog" class="winner-dialog" aria-labelledby="winner-title" aria-describedby="winner-message">
+      <span class="winner-icon" aria-hidden="true">✦</span>
+      <p class="eyebrow"><span class="eyebrow-line"></span> FIN DE LA PARTIE</p>
+      <h2 id="winner-title">Victoire !</h2>
+      <p id="winner-message" class="winner-message"></p>
+      <div class="winner-actions">
+        <button id="dialog-restart-button" class="dialog-restart-button" type="button">Nouvelle partie</button>
+        <button id="dialog-close-button" class="dialog-close-button" type="button">Fermer</button>
+      </div>
+      </dialog>
+
+
       <footer class="footer">
-        <span>SPIDER GAME <span class="footer-separator">/</span> CENTRALE LYON</span>
-        <span>UN DUEL DE STRATÉGIE À DEUX</span>
+        <span>SPIDER GAME <span class="footer-separator">
+        <a id="repo-link" href="#" target="_blank" rel="noopener">Code source</a>
       </footer>
     </main>
   </body>

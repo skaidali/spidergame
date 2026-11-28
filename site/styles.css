@@ -170,6 +170,29 @@ h1 span { color: var(--green); }
 .restart-button { display: block; margin: 5px auto 0; padding: 7px 12px; border: 0; border-radius: 5px; background: transparent; color: #68736c; cursor: pointer; font-size: 11px; font-weight: 600; transition: background .15s ease, color .15s ease; }
 .restart-button:hover { background: #f1f0e9; color: var(--ink); }
 .restart-button span { margin-right: 5px; font-size: 15px; vertical-align: -1px; }
+.winner-dialog {
+  width: min(390px, calc(100% - 32px));
+  padding: 31px;
+  border: 1px solid rgba(28, 41, 37, .1);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(28, 41, 37, .2);
+}
+.winner-dialog::backdrop { background: rgba(28, 41, 37, .42); backdrop-filter: blur(3px); }
+.winner-icon { display: grid; width: 42px; height: 42px; place-items: center; margin: 0 auto 17px; border-radius: 50%; background: #edf2eb; color: var(--green); font-size: 22px; }
+.winner-dialog .eyebrow { justify-content: center; margin-bottom: 10px; }
+.winner-dialog h2 { margin: 0 0 8px; font-family: "Space Grotesk", sans-serif; font-size: 28px; letter-spacing: -.04em; }
+.winner-message { margin-bottom: 23px; color: #68726c; font-size: 13px; }
+.winner-actions { display: flex; justify-content: center; gap: 9px; }
+
+.dialog-restart-button, .dialog-close-button { padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 700; }
+.dialog-restart-button { border-color: var(--green); background: var(--green); color: white; }
+.dialog-restart-button:hover { background: #254c3d; }
+.dialog-close-button { background: transparent; color: #68736c; }
+.dialog-close-button:hover { background: #f1f0e9; color: var(--ink); }
+.dialog-restart-button:focus-visible, .dialog-close-button:focus-visible { outline: 3px solid #8a9ee9; outline-offset: 2px; }
 
 .rules-card { display: flex; flex-direction: column; padding: 30px 29px 23px; }
 .rules-card .eyebrow { margin-bottom: 12px; }

@@ -6,6 +6,10 @@ const gameMessage = document.querySelector("#game-message");
 const blueCount = document.querySelector("#blue-count");
 const redCount = document.querySelector("#red-count");
 const restartButton = document.querySelector("#restart-button");
+const winnerDialog = document.querySelector("#winner-dialog");
+const winnerMessage = document.querySelector("#winner-message");
+const dialogRestartButton = document.querySelector("#dialog-restart-button");
+const dialogCloseButton = document.querySelector("#dialog-close-button");
 
 const playerNames = { 1: "Joueur 1", 2: "Joueur 2" };
 const winningLines = [
@@ -21,6 +25,7 @@ let selectedCell;
 let winner;
 
 function resetGame() {
+  if (winnerDialog.open) winnerDialog.close();
   board = Array(9).fill(0);
   currentPlayer = 1;
   placedCount = 0;
@@ -56,6 +61,10 @@ function handleCellClick(index) {
       currentPlayer = currentPlayer === 1 ? 2 : 1;
     }
     render();
+    if (winner) {
+      winnerMessage.textContent = `${playerNames[winner]} remporte la partie.`;
+      winnerDialog.showModal();
+    }
     return;
   }
 
@@ -81,6 +90,10 @@ function handleCellClick(index) {
       currentPlayer = currentPlayer === 1 ? 2 : 1;
     }
     render();
+    if (winner) {
+      winnerMessage.textContent = `${playerNames[winner]} remporte la partie.`;
+      winnerDialog.showModal();
+    }
   }
 }
 
@@ -130,4 +143,6 @@ function render() {
 }
 
 restartButton.addEventListener("click", resetGame);
+dialogRestartButton.addEventListener("click", resetGame);
+dialogCloseButton.addEventListener("click", () => winnerDialog.close());
 resetGame();
