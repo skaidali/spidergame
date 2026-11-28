@@ -41,6 +41,6 @@ mvn compile
 
 ## Version web
 
-La version web du jeu est prête pour GitHub Pages. Après avoir sélectionné **GitHub Actions** comme source dans **Settings > Pages**, elle sera accessible à l’adresse https://skaidali.github.io/spidergame/
+La version web du jeu est prête pour GitHub Pages. Elle est accessible à l’adresse https://skaidali.github.io/spidergame/
 
-Le site statique se trouve dans `site/`. Une fois Pages activé, chaque mise à jour de la branche `main` déclenche automatiquement sa publication via GitHub Actions.
+Le site statique se trouve dans `site/`.
