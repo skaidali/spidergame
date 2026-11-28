@@ -207,7 +207,7 @@ h1 span { color: var(--green); }
 .tip p { margin: 0; color: #69756e; font-size: 10px; line-height: 1.65; }
 .tip strong { color: var(--green); font-size: 10px; }
 
-.footer { display: flex; justify-content: center; padding: 24px 0 30px; color: #8a928b; font-size: 8px; font-weight: 700; }
+.footer { display: grid; width: 100%; place-items: center; padding: 24px 0 30px; color: #8a928b; font-size: 8px; font-weight: 700; text-align: center; }
 .footer-separator { padding: 0 5px; color: #b7b9ae; }
 
 @media (max-width: 720px) {
